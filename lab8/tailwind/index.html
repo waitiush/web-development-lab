@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Зургийн цомог портал — Tailwind CSS v4 хувилбар (Лаб 8)">
+  <title>Зургийн цомог</title>
+
+  <script>
+    (function () {
+      var t = localStorage.getItem("lab8-tw-theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="dist/output.css">
+</head>
+<body class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
+
+  <header class="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3" aria-label="Үндсэн цэс">
+      <a href="#" class="text-xl font-bold">Т<span class="text-brand dark:text-emerald-300">Студио</span></a>
+
+      <button id="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Цэс нээх"
+              class="rounded-md border border-zinc-400 px-3 py-1.5 md:hidden">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div id="menu" class="hidden w-full flex-col items-start gap-3 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:gap-6">
+        <ul class="flex flex-col gap-2 md:flex-row md:gap-6">
+          <li><a href="#gallery" class="text-zinc-700 hover:text-brand dark:text-zinc-300 dark:hover:text-emerald-300">Цомог</a></li>
+          <li><a href="#contact" class="text-zinc-700 hover:text-brand dark:text-zinc-300 dark:hover:text-emerald-300">Санал хүсэлт</a></li>
+        </ul>
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Харанхуй горим солих"
+                class="rounded-md border border-zinc-400 px-3 py-1 text-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 md:ml-auto">
+          <span id="theme-label">Харанхуй</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mx-auto max-w-6xl px-4 py-12 text-center">
+      <h1 class="text-4xl font-bold md:text-5xl">Манай зургийн цомог</h1>
+      <p class="mx-auto mt-4 max-w-[55ch] text-lg text-zinc-600 dark:text-zinc-400">
+        Лаб 6-ийн галерейг Tailwind-ээр дахин бүтээв.
+      </p>
+    </section>
+    <section id="gallery" class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="mb-6 text-center text-2xl font-semibold">Галерей</h2>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        <article class="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+          <img src="../../lab7/img/photo1.jpg" width="400" height="300" loading="lazy"
+               alt="Байгалийн үзэсгэлэнт газрын зураг 1" class="aspect-4/3 w-full object-cover">
+          <div class="flex flex-1 flex-col gap-2 p-4">
+            <h3 class="text-lg font-semibold">Уулын өглөө</h3>
+            <p class="text-zinc-600 dark:text-zinc-400">Эрт өглөөний манан хөвсөн уулс.</p>
+            <a href="#" class="mt-auto rounded-md bg-brand px-4 py-2 text-center font-semibold text-white hover:bg-brand-dark">Үзэх</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+          <img src="../../lab7/img/photo2.jpg" width="400" height="300" loading="lazy"
+               alt="Нуурын эрэг дээрх зураг" class="aspect-4/3 w-full object-cover">
+          <div class="flex flex-1 flex-col gap-2 p-4">
+            <h3 class="text-lg font-semibold">Тунгалаг нуур</h3>
+            <p class="text-zinc-600 dark:text-zinc-400">Намрын тунгалаг цэнгэг нуур.</p>
+            <a href="#" class="mt-auto rounded-md bg-brand px-4 py-2 text-center font-semibold text-white hover:bg-brand-dark">Үзэх</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+          <img src="../../lab7/img/photo3.jpg" width="400" height="300" loading="lazy"
+               alt="Ойн зам" class="aspect-4/3 w-full object-cover">
+          <div class="flex flex-1 flex-col gap-2 p-4">
+            <h3 class="text-lg font-semibold">Нарт ойн зам</h3>
+            <p class="text-zinc-600 dark:text-zinc-400">Явган зам дагуу гэрэлтсэн навчис.</p>
+            <a href="#" class="mt-auto rounded-md bg-brand px-4 py-2 text-center font-semibold text-white hover:bg-brand-dark">Үзэх</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+          <img src="../../lab7/img/photo4.jpg" width="400" height="300" loading="lazy"
+               alt="Цөлийн ландшафт" class="aspect-4/3 w-full object-cover">
+          <div class="flex flex-1 flex-col gap-2 p-4">
+            <h3 class="text-lg font-semibold">Элсэн манхан</h3>
+            <p class="text-zinc-600 dark:text-zinc-400">Орой бүрийн алтан өнгийн манхад.</p>
+            <a href="#" class="mt-auto rounded-md bg-brand px-4 py-2 text-center font-semibold text-white hover:bg-brand-dark">Үзэх</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+          <img src="../../lab7/img/photo5.jpg" width="400" height="300" loading="lazy"
+               alt="Хотын шөнийн гэрэл" class="aspect-4/3 w-full object-cover">
+          <div class="flex flex-1 flex-col gap-2 p-4">
+            <h3 class="text-lg font-semibold">Хотын шөнө</h3>
+            <p class="text-zinc-600 dark:text-zinc-400">Гэрэлт үерхэж буй хотын харанхуй.</p>
+            <a href="#" class="mt-auto rounded-md bg-brand px-4 py-2 text-center font-semibold text-white hover:bg-brand-dark">Үзэх</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+          <img src="../../lab7/img/photo6.jpg" width="400" height="300" loading="lazy"
+               alt="Далайн эрэг" class="aspect-4/3 w-full object-cover">
+          <div class="flex flex-1 flex-col gap-2 p-4">
+            <h3 class="text-lg font-semibold">Далайн эрэг</h3>
+            <p class="text-zinc-600 dark:text-zinc-400">Давалгаа үргэлж эрэг рүү тогтмол ирнэ.</p>
+            <a href="#" class="mt-auto rounded-md bg-brand px-4 py-2 text-center font-semibold text-white hover:bg-brand-dark">Үзэх</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-xl px-4 pb-12" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="mb-6 text-center text-2xl font-semibold">Санал хүсэлт</h2>
+
+      <div id="form-success" role="status" hidden
+           class="mb-4 rounded-md border border-green-600 bg-green-50 p-4 text-green-900 dark:bg-green-950 dark:text-green-200">
+        Баярлалаа! Таны хүсэлт амжилттай илгээгдлээ.
+      </div>
+
+      <form id="contact-form" novalidate class="group space-y-4">
+        <div>
+          <label for="name" class="mb-1 block font-semibold">Нэр</label>
+          <input type="text" id="name" name="name" minlength="2" required
+                 class="peer w-full rounded-md border border-zinc-400 bg-white px-3 py-2 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100 group-data-validated:invalid:border-red-600 group-data-validated:valid:border-green-600">
+          <p class="mt-1 hidden text-sm text-red-600 dark:text-red-400 group-data-validated:peer-invalid:block">Нэрээ оруулна уу (дор хаяж 2 тэмдэгт).</p>
+        </div>
+
+        <div>
+          <label for="email" class="mb-1 block font-semibold">Имэйл</label>
+          <input type="email" id="email" name="email" required
+                 class="peer w-full rounded-md border border-zinc-400 bg-white px-3 py-2 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100 group-data-validated:invalid:border-red-600 group-data-validated:valid:border-green-600">
+          <p class="mt-1 hidden text-sm text-red-600 dark:text-red-400 group-data-validated:peer-invalid:block">Зөв имэйл хаяг оруулна уу.</p>
+        </div>
+
+        <div>
+          <label for="message" class="mb-1 block font-semibold">Зурвас</label>
+          <textarea id="message" name="message" rows="4" minlength="10" required
+                    class="peer w-full rounded-md border border-zinc-400 bg-white px-3 py-2 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100 group-data-validated:invalid:border-red-600 group-data-validated:valid:border-green-600"></textarea>
+          <p class="mt-1 hidden text-sm text-red-600 dark:text-red-400 group-data-validated:peer-invalid:block">Зурвас дор хаяж 10 тэмдэгттэй байна.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-2">
+          <input type="checkbox" id="terms" required class="peer size-4 accent-brand">
+          <label for="terms">Нөхцөлийг зөвшөөрч байна</label>
+          <p class="mt-1 hidden basis-full text-sm text-red-600 dark:text-red-400 group-data-validated:peer-invalid:block">Үргэлжлүүлэхийн тулд зөвшөөрнө үү.</p>
+        </div>
+
+        <button type="submit" class="rounded-md bg-brand px-5 py-2 font-semibold text-white hover:bg-brand-dark">Илгээх</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200 py-6 text-center text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+    <p>&copy; 2026 ТСтудио. Tailwind хувилбар.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

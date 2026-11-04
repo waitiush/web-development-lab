@@ -1,0 +1,45 @@
+/* =========================================================
+   Лаб 8 — Bootstrap-ийн нэмэлт CSS
+   .btn-brand: CSS variable-аар брэнд өнгө тодорхойлно.
+   Dark mode дээр Bootstrap-ийн data-bs-theme="dark"-д
+   тааруулж --brand хувьсагчийг дахин тодорхойлно.
+   ========================================================= */
+
+:root {
+  --brand: #1f6f5c;
+  --brand-hover: #16503f;
+  --brand-rgb: 31, 111, 92;
+  --bs-body-font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --brand: #2a7f69;
+  --brand-hover: #1f6f5c;
+  --brand-rgb: 42, 127, 105;
+}
+
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-hover);
+  --bs-btn-hover-border-color: var(--brand-hover);
+  --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-hover);
+  --bs-btn-active-border-color: var(--brand-hover);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+/* Navbar-ийн лого дахь брэнд өнгө (light дээр л зөв контраст өгдөг) */
+.text-brand { color: var(--brand); }
+[data-bs-theme="dark"] .text-brand { color: #5fcdb0; }
+
+/* Зургийн харьцаа — Tailwind-ийн aspect-4/3 object-cover-тэй тэнцэх */
+.gallery-img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}

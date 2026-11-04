@@ -1,0 +1,28 @@
+/* =========================================================
+   Лаб 8 — Tailwind CSS v4 оролтын файл
+   Build: npm run build  →  dist/output.css
+   ========================================================= */
+@import "tailwindcss";
+
+/* Tailwind-д аль файлуудаас класс хайхыг заана */
+@source "../index.html";
+@source "../app.js";
+
+/* Dark mode: <html data-theme="dark"> үед идэвхжинэ */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Design token: --color-brand нь bg-brand, text-brand,
+   hover:bg-brand-dark зэрэг utility класс үүсгэнэ */
+@theme {
+  --color-brand: #1f6f5c;
+  --color-brand-dark: #16503f;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Dark mode дээр брэнд өнгийг дахин тодорхойлно (Bootstrap-ийн --brand-тай тэнцэх) */
+@layer base {
+  [data-theme="dark"] {
+    --color-brand: #2a7f69;
+    --color-brand-dark: #1f6f5c;
+  }
+}

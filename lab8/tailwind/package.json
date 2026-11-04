@@ -1,0 +1,14 @@
+{
+  "name": "lab8-tailwind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Лаб 8 — Tailwind CSS v4 хувилбар (@tailwindcss/cli)",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
