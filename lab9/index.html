@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Зургийн цомог портал — санал хүсэлтийн form, JavaScript validation (Лаб 9)">
+  <title>Лаб 9 — Санал хүсэлт</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar bg-body-tertiary border-bottom" aria-label="Үндсэн цэс">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">T<span class="text-brand">Студио</span></a>
+        <a class="nav-link" href="#contact">Санал хүсэлт</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container py-5 text-center">
+      <h1 class="display-6 fw-bold">Санал хүсэлт илгээх</h1>
+      <p class="lead text-body-secondary mx-auto mb-2 hero-text">
+        Зургийн цомог порталын form. Бөглөсөн талбар бүрийг JavaScript-ээр шалгана.
+      </p>
+      <p class="small text-body-secondary mb-0">
+        1–3-р даалгаврын үр дүн: <kbd>F12</kbd> → <strong>Console</strong>
+      </p>
+    </section>
+
+    <section id="contact" class="container pb-5" aria-labelledby="contact-title">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h2 id="contact-title" class="h4 mb-4">Холбоо барих</h2>
+
+              <div id="form-success" class="alert alert-success d-none" role="status"></div>
+
+              <form id="contact-form" novalidate>
+
+                <div class="mb-3">
+                  <label for="name" class="form-label">Нэр</label>
+                  <input type="text" class="form-control" id="name" name="name"
+                         autocomplete="name" aria-describedby="name-feedback">
+                  <div class="invalid-feedback" id="name-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">Имэйл</label>
+                  <input type="email" class="form-control" id="email" name="email"
+                         autocomplete="email" aria-describedby="email-feedback">
+                  <div class="invalid-feedback" id="email-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="password" class="form-label">Нууц үг</label>
+                  <input type="password" class="form-control" id="password" name="password"
+                         autocomplete="new-password" aria-describedby="password-hint password-feedback">
+                  <div class="invalid-feedback" id="password-feedback"></div>
+                  <div class="form-text" id="password-hint">
+                    Дор хаяж 8 тэмдэгт, үсэг ба тоо агуулна, зай байж болохгүй.
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="message" class="form-label">Зурвас</label>
+                  <textarea class="form-control" id="message" name="message" rows="4"
+                            aria-describedby="message-feedback message-counter"></textarea>
+                  <div class="invalid-feedback" id="message-feedback"></div>
+                  <div class="form-text text-end" id="message-counter">0 / 500</div>
+                </div>
+
+                <button type="submit" class="btn btn-brand">Илгээх</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-top py-4 text-center text-body-secondary small">
+    <p class="mb-0">&copy; 2026 TСтудио. Лаб 9.</p>
+  </footer>
+
+  <script src="js/basics.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

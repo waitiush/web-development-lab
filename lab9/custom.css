@@ -1,0 +1,23 @@
+/* Лаб 9 — Bootstrap-ийн нэмэлт CSS (Лаб 8-ийн брэнд өнгөтэй ижил) */
+:root {
+  --brand: #1f6f5c;
+  --brand-hover: #16503f;
+  --brand-rgb: 31, 111, 92;
+  --bs-body-font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-hover);
+  --bs-btn-hover-border-color: var(--brand-hover);
+  --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-hover);
+  --bs-btn-active-border-color: var(--brand-hover);
+}
+
+.text-brand { color: var(--brand); }
+.hero-text { max-width: 55ch; }
