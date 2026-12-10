@@ -1,12 +1,160 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
+<!-- lab-portal -->
 <html lang="mn">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=lab7/">
-  <link rel="canonical" href="lab7/">
-  <title>Лаб 7 рүү шилжиж байна...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Вэб хөгжүүлэлтийн лабораторийн ажлууд (Лаб 2–14) — нэг сайтад нэгтгэсэн.">
+  <title>Вэб хөгжүүлэлтийн лабораторийн ажлууд</title>
+  <link rel="stylesheet" href="portal.css">
 </head>
 <body>
-  <p><a href="lab7/">Лаб 7 рүү шилжих</a></p>
+  <a class="skip" href="#labs">Лабын жагсаалт руу очих</a>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Вэб хөгжүүлэлтийн лабораторийн ажлууд</h1>
+      <p class="lead">Лаб 2–14-ийг нэг сайтад нэгтгэсэн. Лаб бүрийг нээж ажиллуулж болно, эх кодыг GitHub дээрээс харна.</p>
+      <p class="stats" id="stats">11 лабын 10 нь энэ сайт дээр шууд ажиллана, 1 нь сервертэй (GitHub дээр харна).</p>
+      <div class="search">
+        <label for="q">Лаб хайх</label>
+        <input id="q" type="search" placeholder="Жишээ: flexbox, scss, async, php" autocomplete="off">
+      </div>
+    </div>
+  </header>
+  <main id="labs" class="wrap">
+    <section aria-labelledby="front">
+      <h2 id="front">Нээж үзэх лабууд</h2>
+      <p class="section-note">Эдгээр нь статик хуудас тул энэ сайт дээр шууд ажиллана.</p>
+      <ul class="grid">
+      <li class="card-item">
+        <article class="card" data-search="лаб 2–3 семантик бүртгэлийн анкет header/main/footer бүтэц, fieldset, 7 төрлийн input, external css, box model, google fonts, badge/tooltip (position). html5 css form">
+        <p class="num">Лаб 2–3</p>
+        <h3>Семантик бүртгэлийн анкет</h3>
+        <p class="desc">header/main/footer бүтэц, fieldset, 7 төрлийн input, External CSS, box model, Google Fonts, badge/tooltip (position).</p>
+        <ul class="tags"><li>HTML5</li><li>CSS</li><li>Form</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab3.html">Нээх</a><a class="btn" href="https://github.com/waitiush/web-development-lab/blob/main/lab3.html">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 4 flexbox ба grid layout flexbox navbar, css grid (sidebar + 3 баганатай картын grid), gap, justify-content, align-items. flexbox grid">
+        <p class="num">Лаб 4</p>
+        <h3>Flexbox ба Grid layout</h3>
+        <p class="desc">Flexbox navbar, CSS Grid (sidebar + 3 баганатай картын grid), gap, justify-content, align-items.</p>
+        <ul class="tags"><li>Flexbox</li><li>Grid</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab4.html">Нээх</a><a class="btn" href="https://github.com/waitiush/web-development-lab/blob/main/lab4.html">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 5 responsive хуудас mobile-first, media query (tablet, desktop), гар утасны hamburger цэс, хэвтээ скролл үүсгэхгүй. media query mobile-first">
+        <p class="num">Лаб 5</p>
+        <h3>Responsive хуудас</h3>
+        <p class="desc">Mobile-first, media query (tablet, desktop), гар утасны hamburger цэс, хэвтээ скролл үүсгэхгүй.</p>
+        <ul class="tags"><li>Media query</li><li>Mobile-first</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab5.html">Нээх</a><a class="btn" href="https://github.com/waitiush/web-development-lab/blob/main/lab5.html">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 6 зургийн цомог портал 3d flip карт, @keyframes stagger, dark mode (custom property), video, track, iframe, inline svg. animation transform dark mode">
+        <p class="num">Лаб 6</p>
+        <h3>Зургийн цомог портал</h3>
+        <p class="desc">3D flip карт, @keyframes stagger, dark mode (custom property), video, track, iframe, inline SVG.</p>
+        <ul class="tags"><li>Animation</li><li>Transform</li><li>Dark mode</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab6/">Нээх</a><a class="btn" href="https://github.com/waitiush/web-development-lab/tree/main/lab6">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 7 scss refactor лаб 6-г scss болгон дахин зохион байгуулсан: token map, mixin, function, bem, @each utility, compressed build. sass/scss bem npm">
+        <p class="num">Лаб 7</p>
+        <h3>SCSS refactor</h3>
+        <p class="desc">Лаб 6-г SCSS болгон дахин зохион байгуулсан: token map, mixin, function, BEM, @each utility, compressed build.</p>
+        <ul class="tags"><li>Sass/SCSS</li><li>BEM</li><li>npm</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab7/">Нээх</a><a class="btn" href="https://github.com/waitiush/web-development-lab/tree/main/lab7">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 8 bootstrap ба tailwind нэг хуудсыг хоёр аргаар: bootstrap 5 ба tailwind css v4 — card grid, form validation, dark mode, брэнд өнгө, хэмжээний харьцуулалт. bootstrap tailwind">
+        <p class="num">Лаб 8</p>
+        <h3>Bootstrap ба Tailwind</h3>
+        <p class="desc">Нэг хуудсыг хоёр аргаар: Bootstrap 5 ба Tailwind CSS v4 — card grid, form validation, dark mode, брэнд өнгө, хэмжээний харьцуулалт.</p>
+        <ul class="tags"><li>Bootstrap</li><li>Tailwind</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab8/">Нээх</a><a class="btn" href="lab8/bootstrap/">Bootstrap</a><a class="btn" href="lab8/tailwind/">Tailwind</a><a class="btn" href="https://github.com/waitiush/web-development-lab/tree/main/lab8">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 9 javascript validation хувьсагч, төрөл, 8 алгоритм (бэлэн функцгүй), validatename/email/password/message ба form-той холбох. javascript validation">
+        <p class="num">Лаб 9</p>
+        <h3>JavaScript validation</h3>
+        <p class="desc">Хувьсагч, төрөл, 8 алгоритм (бэлэн функцгүй), validateName/Email/Password/Message ба form-той холбох.</p>
+        <ul class="tags"><li>JavaScript</li><li>Validation</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab9/">Нээх</a><a class="btn" href="https://github.com/waitiush/web-development-lab/tree/main/lab9">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 10 функц, массив, объект, class arrow функц, массивын арга (шинэ массив), spread/rest/destructuring, class album (#private) ба featuredalbum. es6+ class">
+        <p class="num">Лаб 10</p>
+        <h3>Функц, массив, объект, class</h3>
+        <p class="desc">Arrow функц, массивын арга (шинэ массив), spread/rest/destructuring, class Album (#private) ба FeaturedAlbum.</p>
+        <ul class="tags"><li>ES6+</li><li>class</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab10/">Нээх</a><a class="btn" href="lab10/tests.html">Тест</a><a class="btn" href="https://github.com/waitiush/web-development-lab/tree/main/lab10">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 11 dom ба event aria tab (сумаар удирдах), &lt;dialog&gt; lightbox, like (closure, immutable set), xss-ээс хамгаалсан хайлт. dom event a11y">
+        <p class="num">Лаб 11</p>
+        <h3>DOM ба Event</h3>
+        <p class="desc">ARIA tab (сумаар удирдах), &lt;dialog&gt; lightbox, like (closure, immutable Set), XSS-ээс хамгаалсан хайлт.</p>
+        <ul class="tags"><li>DOM</li><li>Event</li><li>A11y</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab11/">Нээх</a><a class="btn" href="lab11/tests.html">Тест</a><a class="btn" href="https://github.com/waitiush/web-development-lab/tree/main/lab11">Эх код</a></div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card" data-search="лаб 12 асинхрон javascript sleep, withtimeout, retry, checkone, maplimit — сугалааны дугаарыг жишиг серверээр зэрэг шалгаж, хугацааг онолтой харьцуулна. async/await abortcontroller">
+        <p class="num">Лаб 12</p>
+        <h3>Асинхрон JavaScript</h3>
+        <p class="desc">sleep, withTimeout, retry, checkOne, mapLimit — сугалааны дугаарыг жишиг серверээр зэрэг шалгаж, хугацааг онолтой харьцуулна.</p>
+        <ul class="tags"><li>async/await</li><li>AbortController</li></ul>
+        <div class="actions"><a class="btn btn--primary" href="lab12/">Нээх</a><a class="btn" href="https://github.com/waitiush/web-development-lab/tree/main/lab12">Эх код</a></div>
+        </article>
+      </li>
+      </ul>
+    </section>
+    <section aria-labelledby="server">
+      <h2 id="server">Серверийн лабууд</h2>
+      <p class="section-note">Сервер (Node, PHP) шаардлагатай тул GitHub Pages дээр ажиллахгүй. Эх код, заавар GitHub дээр.</p>
+      <ul class="grid">
+      <li class="card-item">
+        <article class="card" data-search="лаб 14 php сервер node серверийг php-ээр сольсон: api, cors, flock-той файл, submit форм (prg, sticky, xss), 156 тест. php cors flock">
+        <p class="num">Лаб 14</p>
+        <h3>PHP сервер</h3>
+        <p class="desc">Node серверийг PHP-ээр сольсон: API, CORS, flock-той файл, submit форм (PRG, sticky, XSS), 156 тест.</p>
+        <ul class="tags"><li>PHP</li><li>CORS</li><li>flock</li></ul>
+        <p class="warn">Сервер шаардлагатай — GitHub Pages дээр ажиллахгүй. Локал дээр ажиллуулна (заавар README-д).</p>
+        <div class="actions"><a class="btn btn--primary" href="https://github.com/waitiush/web-development-lab/tree/main/lab14">GitHub дээр харах</a><a class="btn" href="https://github.com/waitiush/web-development-lab/blob/main/lab14/README.md">README</a></div>
+        </article>
+      </li>
+      </ul>
+    </section>
+    <p class="empty" id="empty" role="status" hidden>Тохирох лаб олдсонгүй.</p>
+  </main>
+  <footer class="wrap">
+    <p>Эх код: <a href="https://github.com/waitiush/web-development-lab">github.com/waitiush/web-development-lab</a></p>
+  </footer>
+  <script>
+    (function () {
+      var input = document.getElementById("q");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+      var empty = document.getElementById("empty");
+      input.addEventListener("input", function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (c) {
+          var match = q === "" || c.getAttribute("data-search").indexOf(q) !== -1;
+          c.parentNode.hidden = !match;
+          if (match) shown++;
+        });
+        empty.hidden = shown !== 0;
+      });
+    })();
+  </script>
 </body>
 </html>
