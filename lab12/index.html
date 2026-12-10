@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сугалааны дугаарыг жишиг серверээр асинхроноор шалгах хуудас (Лаб 12)">
+  <title>Лаб 12 — Асинхрон JavaScript: сугалаа шалгах</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Үндсэн агуулга руу очих</a>
+
+  <header class="site-header">
+    <h1>Сугалааны дугаар шалгах</h1>
+    <p>Олон дугаарыг жишиг серверээр асинхроноор, нэгэн зэрэг хязгаартайгаар шалгана.</p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="check-title">
+      <h2 id="check-title">Шалгах</h2>
+
+      <form id="check-form" novalidate>
+        <label for="numbers">Сугалааны дугаарууд <span class="hint">(мөр бүрт нэгийг, эсвэл таслалаар; дугаар нь 6 оронтой тоо)</span></label>
+        <textarea id="numbers" name="numbers" rows="6" autocomplete="off" spellcheck="false"
+                  placeholder="123457&#10;123456&#10;100001"></textarea>
+
+        <div class="controls">
+          <label for="limit">Нэгэн зэрэг</label>
+          <select id="limit" name="limit">
+            <option value="1">1 (дараалан)</option>
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+
+          <button type="submit" id="check-btn" class="btn btn--primary">Шалгах</button>
+          <button type="button" id="cancel-btn" class="btn btn--danger" hidden disabled>Цуцлах</button>
+          <button type="button" id="sample-btn" class="btn">Жишээ дугаар оруулах</button>
+        </div>
+      </form>
+
+      <details class="legend">
+        <summary>Жишиг серверийн дүрэм</summary>
+        <ul>
+          <li><code>…7</code> — хожно (<code>…777</code> бол 1,000,000₮); бусад нь хожоогүй</li>
+          <li><code>…00</code> — сервер маш удаан хариулна → <strong>хугацаа хэтэрнэ</strong></li>
+          <li><code>…13</code> — сервер үргэлж алдаа өгнө → <strong>алдаа</strong></li>
+          <li><code>…99</code> — эхний 2 оролдлого унаж, 3-т амжилттай → <strong>retry</strong> ажиллана</li>
+          <li>6 оронтой тоо биш → <strong>буруу дугаар</strong></li>
+        </ul>
+      </details>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <ul id="results" class="results" aria-busy="false"></ul>
+    </section>
+
+    <section aria-labelledby="bench-title">
+      <h2 id="bench-title">Хугацаа хэмжих (5 дугаар, хүсэлт тус бүр 400 мс)</h2>
+      <p>Дараалан, 3-аар, бүгдийг зэрэг шалгаж хэмжсэн хугацааг онолын тооцоотой харьцуулна:
+         <code>хугацаа = ceil(n / limit) × 400 мс</code>.</p>
+      <button type="button" id="bench-btn" class="btn">Хугацаа хэмжих</button>
+      <span id="bench-status" class="status" role="status"></span>
+
+      <table class="bench">
+        <thead>
+          <tr><th scope="col">Горим</th><th scope="col">Хэмжсэн (мс)</th><th scope="col">Онолын (мс)</th><th scope="col">Зөрүү (мс)</th></tr>
+        </thead>
+        <tbody id="bench-body">
+          <tr><td colspan="4">Товч дарж хэмжинэ үү.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>&copy; 2026 TСтудио. Лаб 12.</p></footer>
+
+  <script src="asyncTools.js"></script>
+  <script src="check.js"></script>
+  <script src="mockApi.js"></script>
+  <script src="bench.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>
