@@ -1,0 +1,73 @@
+/* Лаб 11 — Bootstrap-ийн нэмэлт CSS */
+:root {
+  --brand: #1f6f5c;
+  --brand-hover: #16503f;
+  --brand-rgb: 31, 111, 92;
+  --bs-body-font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-hover);
+  --bs-btn-hover-border-color: var(--brand-hover);
+  --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-hover);
+  --bs-btn-active-border-color: var(--brand-hover);
+}
+
+.btn-outline-brand {
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-hover);
+  --bs-btn-active-border-color: var(--brand-hover);
+}
+
+.text-brand { color: var(--brand); }
+.hero-text { max-width: 55ch; }
+
+/* Гарын хүртээмж: фокус ХАРАГДАХ ёстой */
+:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+.nav-tabs .nav-link { color: #16503f; }
+.nav-tabs .nav-link.active { color: #212529; }
+
+.gallery-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.gallery-open:focus-visible { outline-offset: -3px; }
+.gallery-img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Lightbox (<dialog>) */
+.lightbox {
+  width: min(94vw, 60rem);
+  padding: 1rem;
+  border: 0;
+  border-radius: .75rem;
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, .75); }
+.lightbox-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .75rem;
+}
+.lightbox-stage img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.lightbox-nav { font-size: 1.75rem; line-height: 1; padding: .25rem .75rem; }
