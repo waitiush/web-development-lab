@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-portal.js — Лаб 2–14-ийг нэг сайт болгох «портал» үүсгэгч.
+ * build-portal.js — Лаб 2–12-ийг нэг сайт болгох «портал» үүсгэгч.
  *
  * Хаана: web-lab хавтасны ҮНДЭСНД (lab4.html, lab6/ … хавтсуудтай ижил түвшинд) тавина.
  * Ажиллуулах:   node build-portal.js            (нүүр хуудас үүсгэнэ)
@@ -68,10 +68,6 @@ const LABS = [
   { num: "Лаб 13", title: "Node сервер", entry: "lab13/", src: "tree/main/lab13", server: true,
     desc: "Зургийн цомгийн API-г Node.js сервер дээр. Локал дээр ажиллуулна; GitHub Pages нь зөвхөн статик файл өгдөг.",
     tags: ["Node.js", "API"] },
-  { num: "Лаб 14", title: "PHP сервер", entry: "lab14/", src: "tree/main/lab14", server: true,
-    readme: "blob/main/lab14/README.md",
-    desc: "Node серверийг PHP-ээр сольсон: API, CORS, flock-той файл, submit форм (PRG, sticky, XSS), 156 тест.",
-    tags: ["PHP", "CORS", "flock"] },
 ];
 
 // ---------------------------------------------------------------------------
@@ -93,6 +89,7 @@ const entryFile = (entry) => (entry.endsWith("/") ? entry + "index.html" : entry
 function resolveLabs() {
   const out = [];
   for (const lab of LABS) {
+    if (lab.hidden) { note(`• ${lab.num}: нуугдсан (hidden) — нүүр хуудаст оруулсангүй`); continue; }
     const present = lab.server ? exists(lab.entry.replace(/\/$/, "")) : exists(entryFile(lab.entry));
     if (!present) {
       if (!lab.server) note(`  ⚠ ${lab.num}: ${entryFile(lab.entry)} олдсонгүй — нүүр хуудаст оруулсангүй`);
@@ -101,6 +98,12 @@ function resolveLabs() {
     out.push({ ...lab, extras: (lab.extras || []).filter(([, p]) => exists(p.endsWith("/") ? p + "index.html" : p)) });
   }
   return out;
+}
+
+/** Харагдаж буй лабуудын хүрээ: «Лаб 2–12» */
+function labRange(labs) {
+  const nums = labs.flatMap((l) => (l.num.match(/\d+/g) || []).map(Number));
+  return nums.length ? `Лаб ${Math.min(...nums)}–${Math.max(...nums)}` : "Лаб";
 }
 
 // ---------------------------------------------------------------------------
@@ -211,7 +214,7 @@ ${MARK_PORTAL}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Вэб хөгжүүлэлтийн лабораторийн ажлууд (Лаб 2–14) — нэг сайтад нэгтгэсэн.">
+  <meta name="description" content="Вэб хөгжүүлэлтийн лабораторийн ажлууд (${labRange(labs)}) — нэг сайтад нэгтгэсэн.">
   <title>Вэб хөгжүүлэлтийн лабораторийн ажлууд</title>
   <link rel="stylesheet" href="portal.css">
 </head>
@@ -220,7 +223,7 @@ ${MARK_PORTAL}
   <header class="hero">
     <div class="wrap">
       <h1>Вэб хөгжүүлэлтийн лабораторийн ажлууд</h1>
-      <p class="lead">Лаб 2–14-ийг нэг сайтад нэгтгэсэн. Лаб бүрийг нээж ажиллуулж болно, эх кодыг GitHub дээрээс харна.</p>
+      <p class="lead">Нэг сайтад нэгтгэсэн лабууд (${labRange(labs)}). Лаб бүрийг нээж ажиллуулж болно, эх кодыг GitHub дээрээс харна.</p>
       <p class="stats" id="stats">${labs.length} лабын ${front.length} нь энэ сайт дээр шууд ажиллана${back.length ? `, ${back.length} нь сервертэй (GitHub дээр харна)` : ""}.</p>
       <div class="search">
         <label for="q">Лаб хайх</label>
@@ -320,7 +323,7 @@ function buildReadme(labs) {
   const rows = labs.map((l) => `| ${l.num} | ${l.title} | ${l.server ? `[GitHub](${l.src})` : `[Нээх](${l.entry})`} |`);
   return `# Вэб хөгжүүлэлтийн лабораторийн ажлууд
 
-Лаб 2–14-ийг нэг сайтад нэгтгэсэн. Нүүр хуудас: https://waitiush.github.io/web-development-lab/
+Нэг сайтад нэгтгэсэн лабууд (${labRange(labs)}). Нүүр хуудас: https://waitiush.github.io/web-development-lab/
 
 | Лаб | Сэдэв | Холбоос |
 |---|---|---|
